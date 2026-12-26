@@ -3,7 +3,7 @@
 
 AquaPulse AI is a data science and machine learning project designed to analyze water demand, water availability, and shortage risk across different wards. It combines machine learning, deep learning, geospatial analysis, and interactive dashboards to support data-driven water resource planning.
 
----
+---Live Link - https://aquapulse-ai07.streamlit.app/
 
 ## 🚀 Project Overview
 

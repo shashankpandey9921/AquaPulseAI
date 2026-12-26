@@ -1,0 +1,16 @@
+,missing_values,missing_percentage,data_type
+ward,0,0.0,str
+date,0,0.0,datetime64[us]
+population,0,0.0,int64
+water_demand_litres,0,0.0,int64
+daily_supply_hours,0,0.0,float64
+rainfall_mm,0,0.0,float64
+temperature_c,0,0.0,float64
+humidity,0,0.0,float64
+water_available_litres,0,0.0,int64
+supply_demand_ratio,0,0.0,float64
+supply_demand_gap,0,0.0,int64
+shortage_status,0,0.0,str
+month,0,0.0,int64
+season,0,0.0,str
+data_type,0,0.0,str

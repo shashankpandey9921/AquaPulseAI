@@ -1,0 +1,21 @@
+Finding,Value
+Total Records,20000
+Total Columns,19
+Unique Wards,40
+Missing Values,0
+Duplicate Records,0
+Average Population,17361.47
+Average Water Demand (Litres),2343598.9
+Average Water Availability (Litres),1759574.65
+Average Supply-Demand Gap (Litres),584024.25
+Average Supply Hours,7.5
+Average Supply-Demand Ratio,0.752
+Shortage Records,15073
+Shortage Percentage,75.37
+Sufficient Records,4927
+Sufficient Percentage,24.64
+Highest Demand Ward,Ward_36
+Highest Shortage Percentage Ward,Ward_16
+Largest Average Gap Ward,Ward_33
+Highest Demand Month,January
+Lowest Demand Month,August

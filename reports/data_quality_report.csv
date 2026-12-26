@@ -1,0 +1,9 @@
+Column,Data_Type,Missing_Values,Unique_Values
+ward,str,0,5
+daily_supply_hours,int64,0,5
+water_demand,int64,0,5
+rainfall_mm,int64,0,5
+supply_demand_ratio,float64,0,5
+shortage_status,str,0,2
+rainfall_category,category,0,3
+supply_category,category,0,3

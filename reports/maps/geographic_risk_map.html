@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_4d2112ee4b8e0cb8e55fa8f723d178cf {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+<div style="
+position: fixed;
+bottom: 30px;
+left: 30px;
+width: 180px;
+background-color: white;
+border: 2px solid grey;
+z-index: 9999;
+padding: 10px;
+font-size: 14px;
+">
+<b>Water Shortage Risk</b><br>
+<span style="color:red;">●</span> High (70%+)<br>
+<span style="color:orange;">●</span> Medium (50–69.99%)<br>
+<span style="color:green;">●</span> Low (<50%)<br>
+</div>
+    
+            <div class="folium-map" id="map_4d2112ee4b8e0cb8e55fa8f723d178cf" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_4d2112ee4b8e0cb8e55fa8f723d178cf = L.map(
+                "map_4d2112ee4b8e0cb8e55fa8f723d178cf",
+                {
+                    center: [20.2961, 85.8245],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_7520b7d85561203dd62f7463aa08b7c1 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_7520b7d85561203dd62f7463aa08b7c1.addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+            var circle_marker_c981c41808852cc0c31aeb22203c17ec = L.circleMarker(
+                [20.275077164751085, 85.79936469574824],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.45, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_49ee71d3b75e45f1eefdcbc1a5a973f2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_26328c4c032da0de63b6928c0af05ae4 = $(`<div id="html_26328c4c032da0de63b6928c0af05ae4" style="width: 100.0%; height: 100.0%;">     <b>Ward_27</b><br>     Risk Level: High<br>     Shortage: 89.0%<br>     Average Demand: 1570351.79<br>     Average Available: 1262927.09<br>     Coordinates: Simulated     </div>`)[0];
+                popup_49ee71d3b75e45f1eefdcbc1a5a973f2.setContent(html_26328c4c032da0de63b6928c0af05ae4);
+            
+        
+
+        circle_marker_c981c41808852cc0c31aeb22203c17ec.bindPopup(popup_49ee71d3b75e45f1eefdcbc1a5a973f2)
+        ;
+
+        
+    
+    
+            circle_marker_c981c41808852cc0c31aeb22203c17ec.bindTooltip(
+                `<div>
+                     Ward_27 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e67b2b1cb7334aca73bce82abdb9015a = L.circleMarker(
+                [20.321732330204245, 85.82590476148245],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.43, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_ec58ca78f13edf2497afa42e6278647d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_19ac5a0e4476ac2b64aeacca11bf2359 = $(`<div id="html_19ac5a0e4476ac2b64aeacca11bf2359" style="width: 100.0%; height: 100.0%;">     <b>Ward_08</b><br>     Risk Level: High<br>     Shortage: 88.6%<br>     Average Demand: 1688458.46<br>     Average Available: 1335096.09<br>     Coordinates: Simulated     </div>`)[0];
+                popup_ec58ca78f13edf2497afa42e6278647d.setContent(html_19ac5a0e4476ac2b64aeacca11bf2359);
+            
+        
+
+        circle_marker_e67b2b1cb7334aca73bce82abdb9015a.bindPopup(popup_ec58ca78f13edf2497afa42e6278647d)
+        ;
+
+        
+    
+    
+            circle_marker_e67b2b1cb7334aca73bce82abdb9015a.bindTooltip(
+                `<div>
+                     Ward_08 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bf4309589ebfce3a505eefd20c9a7b85 = L.circleMarker(
+                [20.3036281396331, 85.84355713385077],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.22, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_f91cd742dfa103923a0652ad80fbeaa3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ac7aa6dafdf37833a39d9d87e1533e84 = $(`<div id="html_ac7aa6dafdf37833a39d9d87e1533e84" style="width: 100.0%; height: 100.0%;">     <b>Ward_31</b><br>     Risk Level: High<br>     Shortage: 84.4%<br>     Average Demand: 2530249.75<br>     Average Available: 2070144.37<br>     Coordinates: Simulated     </div>`)[0];
+                popup_f91cd742dfa103923a0652ad80fbeaa3.setContent(html_ac7aa6dafdf37833a39d9d87e1533e84);
+            
+        
+
+        circle_marker_bf4309589ebfce3a505eefd20c9a7b85.bindPopup(popup_f91cd742dfa103923a0652ad80fbeaa3)
+        ;
+
+        
+    
+    
+            circle_marker_bf4309589ebfce3a505eefd20c9a7b85.bindTooltip(
+                `<div>
+                     Ward_31 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4f5f1924b1d90208bb8239a9b5d30d8c = L.circleMarker(
+                [20.287317808319315, 85.79804267643914],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.9, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_afd64de12ae2bc98db99e2f3a84e2f5b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_485cc950679a70aa1c63cd7be3a87ae7 = $(`<div id="html_485cc950679a70aa1c63cd7be3a87ae7" style="width: 100.0%; height: 100.0%;">     <b>Ward_01</b><br>     Risk Level: High<br>     Shortage: 78.0%<br>     Average Demand: 3233422.26<br>     Average Available: 2733046.04<br>     Coordinates: Simulated     </div>`)[0];
+                popup_afd64de12ae2bc98db99e2f3a84e2f5b.setContent(html_485cc950679a70aa1c63cd7be3a87ae7);
+            
+        
+
+        circle_marker_4f5f1924b1d90208bb8239a9b5d30d8c.bindPopup(popup_afd64de12ae2bc98db99e2f3a84e2f5b)
+        ;
+
+        
+    
+    
+            circle_marker_4f5f1924b1d90208bb8239a9b5d30d8c.bindTooltip(
+                `<div>
+                     Ward_01 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9d3b8c115a2a4da05103c9232d6e9abb = L.circleMarker(
+                [20.31606231729751, 85.82748872582108],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.81, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_4f5aa74c61922c43d436d3ca5157bf8d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d7216226d81e935139fdcfaf1ee93d8c = $(`<div id="html_d7216226d81e935139fdcfaf1ee93d8c" style="width: 100.0%; height: 100.0%;">     <b>Ward_26</b><br>     Risk Level: High<br>     Shortage: 76.2%<br>     Average Demand: 2633578.32<br>     Average Available: 2197782.62<br>     Coordinates: Simulated     </div>`)[0];
+                popup_4f5aa74c61922c43d436d3ca5157bf8d.setContent(html_d7216226d81e935139fdcfaf1ee93d8c);
+            
+        
+
+        circle_marker_9d3b8c115a2a4da05103c9232d6e9abb.bindPopup(popup_4f5aa74c61922c43d436d3ca5157bf8d)
+        ;
+
+        
+    
+    
+            circle_marker_9d3b8c115a2a4da05103c9232d6e9abb.bindTooltip(
+                `<div>
+                     Ward_26 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_00fe860e6965844b1aa591354ec1e219 = L.circleMarker(
+                [20.312339575926796, 85.79190719647806],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.66, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_78edf6537bb453d157543033cb3b1de0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4f624bda7a6b63a362fb9d2468eeb657 = $(`<div id="html_4f624bda7a6b63a362fb9d2468eeb657" style="width: 100.0%; height: 100.0%;">     <b>Ward_03</b><br>     Risk Level: High<br>     Shortage: 73.2%<br>     Average Demand: 1819846.81<br>     Average Available: 1584468.03<br>     Coordinates: Simulated     </div>`)[0];
+                popup_78edf6537bb453d157543033cb3b1de0.setContent(html_4f624bda7a6b63a362fb9d2468eeb657);
+            
+        
+
+        circle_marker_00fe860e6965844b1aa591354ec1e219.bindPopup(popup_78edf6537bb453d157543033cb3b1de0)
+        ;
+
+        
+    
+    
+            circle_marker_00fe860e6965844b1aa591354ec1e219.bindTooltip(
+                `<div>
+                     Ward_03 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_87989d673323136d277a586d0fa29628 = L.circleMarker(
+                [20.29302489889519, 85.80916541567812],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.65, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_6c5228cff8e428479c9ab369db5a11d3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_81b1669d313e4aacf978dcaa1b2abd85 = $(`<div id="html_81b1669d313e4aacf978dcaa1b2abd85" style="width: 100.0%; height: 100.0%;">     <b>Ward_25</b><br>     Risk Level: High<br>     Shortage: 73.0%<br>     Average Demand: 1261912.37<br>     Average Available: 1074170.37<br>     Coordinates: Simulated     </div>`)[0];
+                popup_6c5228cff8e428479c9ab369db5a11d3.setContent(html_81b1669d313e4aacf978dcaa1b2abd85);
+            
+        
+
+        circle_marker_87989d673323136d277a586d0fa29628.bindPopup(popup_6c5228cff8e428479c9ab369db5a11d3)
+        ;
+
+        
+    
+    
+            circle_marker_87989d673323136d277a586d0fa29628.bindTooltip(
+                `<div>
+                     Ward_25 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_280355d65cd2e7a85617897fc4c20fd9 = L.circleMarker(
+                [20.272019616423535, 85.83587655990478],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.59, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_1dcee5f95123e2888b3bc375d8c37d82 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a0ed6f224e0f164ab67397e822ce0deb = $(`<div id="html_a0ed6f224e0f164ab67397e822ce0deb" style="width: 100.0%; height: 100.0%;">     <b>Ward_06</b><br>     Risk Level: High<br>     Shortage: 71.8%<br>     Average Demand: 1945234.34<br>     Average Available: 1694583.92<br>     Coordinates: Simulated     </div>`)[0];
+                popup_1dcee5f95123e2888b3bc375d8c37d82.setContent(html_a0ed6f224e0f164ab67397e822ce0deb);
+            
+        
+
+        circle_marker_280355d65cd2e7a85617897fc4c20fd9.bindPopup(popup_1dcee5f95123e2888b3bc375d8c37d82)
+        ;
+
+        
+    
+    
+            circle_marker_280355d65cd2e7a85617897fc4c20fd9.bindTooltip(
+                `<div>
+                     Ward_06 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7106d02265f5e68ebfbb2249e41e0bb4 = L.circleMarker(
+                [20.27303668865811, 85.8034100977074],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.53, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_66f74305fcc26ae753cf4a356c2fcdae = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_446d361c442ab6d02ea504c1e65d85ef = $(`<div id="html_446d361c442ab6d02ea504c1e65d85ef" style="width: 100.0%; height: 100.0%;">     <b>Ward_32</b><br>     Risk Level: High<br>     Shortage: 70.6%<br>     Average Demand: 2289925.06<br>     Average Available: 2035235.69<br>     Coordinates: Simulated     </div>`)[0];
+                popup_66f74305fcc26ae753cf4a356c2fcdae.setContent(html_446d361c442ab6d02ea504c1e65d85ef);
+            
+        
+
+        circle_marker_7106d02265f5e68ebfbb2249e41e0bb4.bindPopup(popup_66f74305fcc26ae753cf4a356c2fcdae)
+        ;
+
+        
+    
+    
+            circle_marker_7106d02265f5e68ebfbb2249e41e0bb4.bindTooltip(
+                `<div>
+                     Ward_32 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e9a7fc546340dc4abefa38fff7eacc15 = L.circleMarker(
+                [20.264351528890398, 85.85858208556203],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.42, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_7ba0e0f0d9493179ba10b45d7c34a232 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_291653ad6d5fbbe75853439cc987d718 = $(`<div id="html_291653ad6d5fbbe75853439cc987d718" style="width: 100.0%; height: 100.0%;">     <b>Ward_30</b><br>     Risk Level: Medium<br>     Shortage: 68.4%<br>     Average Demand: 3066345.18<br>     Average Available: 2710363.43<br>     Coordinates: Simulated     </div>`)[0];
+                popup_7ba0e0f0d9493179ba10b45d7c34a232.setContent(html_291653ad6d5fbbe75853439cc987d718);
+            
+        
+
+        circle_marker_e9a7fc546340dc4abefa38fff7eacc15.bindPopup(popup_7ba0e0f0d9493179ba10b45d7c34a232)
+        ;
+
+        
+    
+    
+            circle_marker_e9a7fc546340dc4abefa38fff7eacc15.bindTooltip(
+                `<div>
+                     Ward_30 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cd03e47bea5215049e71a0076779b28d = L.circleMarker(
+                [20.28674532903056, 85.81447273286855],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.36, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_55de88944ff3b7ec3ec3e50c679e1f60 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_08e280e901c0c0847b8e1813d3327fa1 = $(`<div id="html_08e280e901c0c0847b8e1813d3327fa1" style="width: 100.0%; height: 100.0%;">     <b>Ward_24</b><br>     Risk Level: Medium<br>     Shortage: 67.2%<br>     Average Demand: 1346308.32<br>     Average Available: 1183117.6<br>     Coordinates: Simulated     </div>`)[0];
+                popup_55de88944ff3b7ec3ec3e50c679e1f60.setContent(html_08e280e901c0c0847b8e1813d3327fa1);
+            
+        
+
+        circle_marker_cd03e47bea5215049e71a0076779b28d.bindPopup(popup_55de88944ff3b7ec3ec3e50c679e1f60)
+        ;
+
+        
+    
+    
+            circle_marker_cd03e47bea5215049e71a0076779b28d.bindTooltip(
+                `<div>
+                     Ward_24 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_13d9934af0e0f24abc4b560f00f28d37 = L.circleMarker(
+                [20.275963737747478, 85.85213791452993],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.29, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_0ec1cc0abc91d1b091babd3c33e6018f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cc4b34ec26b13c43ecc479a104614f4e = $(`<div id="html_cc4b34ec26b13c43ecc479a104614f4e" style="width: 100.0%; height: 100.0%;">     <b>Ward_14</b><br>     Risk Level: Medium<br>     Shortage: 65.8%<br>     Average Demand: 1192468.45<br>     Average Available: 1050717.69<br>     Coordinates: Simulated     </div>`)[0];
+                popup_0ec1cc0abc91d1b091babd3c33e6018f.setContent(html_cc4b34ec26b13c43ecc479a104614f4e);
+            
+        
+
+        circle_marker_13d9934af0e0f24abc4b560f00f28d37.bindPopup(popup_0ec1cc0abc91d1b091babd3c33e6018f)
+        ;
+
+        
+    
+    
+            circle_marker_13d9934af0e0f24abc4b560f00f28d37.bindTooltip(
+                `<div>
+                     Ward_14 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_45c968425d576f92d2a14a8c0ee6d6a5 = L.circleMarker(
+                [20.327650001448692, 85.82416238370779],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.129999999999999, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_596dc14253a32f457b2de910d21ff44d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c3accf2c6590774add975c45584b6dab = $(`<div id="html_c3accf2c6590774add975c45584b6dab" style="width: 100.0%; height: 100.0%;">     <b>Ward_02</b><br>     Risk Level: Medium<br>     Shortage: 62.6%<br>     Average Demand: 1206236.98<br>     Average Available: 1091139.3<br>     Coordinates: Simulated     </div>`)[0];
+                popup_596dc14253a32f457b2de910d21ff44d.setContent(html_c3accf2c6590774add975c45584b6dab);
+            
+        
+
+        circle_marker_45c968425d576f92d2a14a8c0ee6d6a5.bindPopup(popup_596dc14253a32f457b2de910d21ff44d)
+        ;
+
+        
+    
+    
+            circle_marker_45c968425d576f92d2a14a8c0ee6d6a5.bindTooltip(
+                `<div>
+                     Ward_02 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_da5d8dba4aeb8088c25dbf32d024de14 = L.circleMarker(
+                [20.302569019820343, 85.79471854505758],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.06, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_fe904c5c4cb51ba1e0bcb5cf791a11af = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_340b705708bba60641d719ae4dd88bfd = $(`<div id="html_340b705708bba60641d719ae4dd88bfd" style="width: 100.0%; height: 100.0%;">     <b>Ward_29</b><br>     Risk Level: Medium<br>     Shortage: 61.2%<br>     Average Demand: 2298583.18<br>     Average Available: 2109971.11<br>     Coordinates: Simulated     </div>`)[0];
+                popup_fe904c5c4cb51ba1e0bcb5cf791a11af.setContent(html_340b705708bba60641d719ae4dd88bfd);
+            
+        
+
+        circle_marker_da5d8dba4aeb8088c25dbf32d024de14.bindPopup(popup_fe904c5c4cb51ba1e0bcb5cf791a11af)
+        ;
+
+        
+    
+    
+            circle_marker_da5d8dba4aeb8088c25dbf32d024de14.bindTooltip(
+                `<div>
+                     Ward_29 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9fbc11bb97b170ecc004cc8643dd01a3 = L.circleMarker(
+                [20.29191067456177, 85.79761083416676],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.99, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_83498f95385ab1561c5e8f066fad39a7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cb14e50ad7aedc2c0f34672d1e36cc45 = $(`<div id="html_cb14e50ad7aedc2c0f34672d1e36cc45" style="width: 100.0%; height: 100.0%;">     <b>Ward_40</b><br>     Risk Level: Medium<br>     Shortage: 59.8%<br>     Average Demand: 2748622.1<br>     Average Available: 2537590.69<br>     Coordinates: Simulated     </div>`)[0];
+                popup_83498f95385ab1561c5e8f066fad39a7.setContent(html_cb14e50ad7aedc2c0f34672d1e36cc45);
+            
+        
+
+        circle_marker_9fbc11bb97b170ecc004cc8643dd01a3.bindPopup(popup_83498f95385ab1561c5e8f066fad39a7)
+        ;
+
+        
+    
+    
+            circle_marker_9fbc11bb97b170ecc004cc8643dd01a3.bindTooltip(
+                `<div>
+                     Ward_40 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8ada3559a8188732043ca805bf8b52f9 = L.circleMarker(
+                [20.272021304830968, 85.80761459871201],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.94, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_f519a05292d19fcc0ce5fbb4b6a5e9e6 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_60d05fec50b757cca344fef66197614f = $(`<div id="html_60d05fec50b757cca344fef66197614f" style="width: 100.0%; height: 100.0%;">     <b>Ward_05</b><br>     Risk Level: Medium<br>     Shortage: 58.8%<br>     Average Demand: 2625939.73<br>     Average Available: 2434618.53<br>     Coordinates: Simulated     </div>`)[0];
+                popup_f519a05292d19fcc0ce5fbb4b6a5e9e6.setContent(html_60d05fec50b757cca344fef66197614f);
+            
+        
+
+        circle_marker_8ada3559a8188732043ca805bf8b52f9.bindPopup(popup_f519a05292d19fcc0ce5fbb4b6a5e9e6)
+        ;
+
+        
+    
+    
+            circle_marker_8ada3559a8188732043ca805bf8b52f9.bindTooltip(
+                `<div>
+                     Ward_05 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8cbb199288907f3a2d9bce26ae08f6bf = L.circleMarker(
+                [20.29709641068895, 85.84565378865278],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.93, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_12fc155fc52ee8f572cfa1651c09d196 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_08a8e27ab9ae2248457e3995dc99e0b0 = $(`<div id="html_08a8e27ab9ae2248457e3995dc99e0b0" style="width: 100.0%; height: 100.0%;">     <b>Ward_28</b><br>     Risk Level: Medium<br>     Shortage: 58.6%<br>     Average Demand: 1616269.11<br>     Average Available: 1484823.8<br>     Coordinates: Simulated     </div>`)[0];
+                popup_12fc155fc52ee8f572cfa1651c09d196.setContent(html_08a8e27ab9ae2248457e3995dc99e0b0);
+            
+        
+
+        circle_marker_8cbb199288907f3a2d9bce26ae08f6bf.bindPopup(popup_12fc155fc52ee8f572cfa1651c09d196)
+        ;
+
+        
+    
+    
+            circle_marker_8cbb199288907f3a2d9bce26ae08f6bf.bindTooltip(
+                `<div>
+                     Ward_28 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3885235dccba6657069545c6e2a8345f = L.circleMarker(
+                [20.27393831568974, 85.85403119645161],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.9, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_ab18532cbc3b63347d6d1c54ae6b312e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_65124632fab757b34efa8b4081841fc6 = $(`<div id="html_65124632fab757b34efa8b4081841fc6" style="width: 100.0%; height: 100.0%;">     <b>Ward_16</b><br>     Risk Level: Medium<br>     Shortage: 58.0%<br>     Average Demand: 1811832.69<br>     Average Available: 1682139.84<br>     Coordinates: Simulated     </div>`)[0];
+                popup_ab18532cbc3b63347d6d1c54ae6b312e.setContent(html_65124632fab757b34efa8b4081841fc6);
+            
+        
+
+        circle_marker_3885235dccba6657069545c6e2a8345f.bindPopup(popup_ab18532cbc3b63347d6d1c54ae6b312e)
+        ;
+
+        
+    
+    
+            circle_marker_3885235dccba6657069545c6e2a8345f.bindTooltip(
+                `<div>
+                     Ward_16 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dabdc143050ac7ac0fa803f0e5335ab5 = L.circleMarker(
+                [20.281486039813863, 85.81227312315343],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.79, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_579aa3f862f6fea492a8d52705113a19 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fbe4154d21daaf745fd058be39ba9b0b = $(`<div id="html_fbe4154d21daaf745fd058be39ba9b0b" style="width: 100.0%; height: 100.0%;">     <b>Ward_20</b><br>     Risk Level: Medium<br>     Shortage: 55.8%<br>     Average Demand: 2269657.76<br>     Average Available: 2101583.39<br>     Coordinates: Simulated     </div>`)[0];
+                popup_579aa3f862f6fea492a8d52705113a19.setContent(html_fbe4154d21daaf745fd058be39ba9b0b);
+            
+        
+
+        circle_marker_dabdc143050ac7ac0fa803f0e5335ab5.bindPopup(popup_579aa3f862f6fea492a8d52705113a19)
+        ;
+
+        
+    
+    
+            circle_marker_dabdc143050ac7ac0fa803f0e5335ab5.bindTooltip(
+                `<div>
+                     Ward_20 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_51a49bb61642bbae392d0b52fad4cc08 = L.circleMarker(
+                [20.303929702630565, 85.81670741027827],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.76, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_e3b9deb73d8662d5570537016ed1daf2 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_adfc2ec9baa0868550e5e3ae35d396c8 = $(`<div id="html_adfc2ec9baa0868550e5e3ae35d396c8" style="width: 100.0%; height: 100.0%;">     <b>Ward_21</b><br>     Risk Level: Medium<br>     Shortage: 55.2%<br>     Average Demand: 1462277.39<br>     Average Available: 1379695.62<br>     Coordinates: Simulated     </div>`)[0];
+                popup_e3b9deb73d8662d5570537016ed1daf2.setContent(html_adfc2ec9baa0868550e5e3ae35d396c8);
+            
+        
+
+        circle_marker_51a49bb61642bbae392d0b52fad4cc08.bindPopup(popup_e3b9deb73d8662d5570537016ed1daf2)
+        ;
+
+        
+    
+    
+            circle_marker_51a49bb61642bbae392d0b52fad4cc08.bindTooltip(
+                `<div>
+                     Ward_21 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_106106046978b76b25c0e527303cdee4 = L.circleMarker(
+                [20.262540914600706, 85.85737092394352],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.67, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_14ab9faa734e3f5eabdcbf704895ab7c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_905fbc075d073a7a060d15b7a822036f = $(`<div id="html_905fbc075d073a7a060d15b7a822036f" style="width: 100.0%; height: 100.0%;">     <b>Ward_11</b><br>     Risk Level: Medium<br>     Shortage: 53.4%<br>     Average Demand: 3274060.08<br>     Average Available: 3069440.97<br>     Coordinates: Simulated     </div>`)[0];
+                popup_14ab9faa734e3f5eabdcbf704895ab7c.setContent(html_905fbc075d073a7a060d15b7a822036f);
+            
+        
+
+        circle_marker_106106046978b76b25c0e527303cdee4.bindPopup(popup_14ab9faa734e3f5eabdcbf704895ab7c)
+        ;
+
+        
+    
+    
+            circle_marker_106106046978b76b25c0e527303cdee4.bindTooltip(
+                `<div>
+                     Ward_11 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eb458549b2404afc289a4458cd0dea5e = L.circleMarker(
+                [20.291336151304947, 85.79266591022373],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.620000000000001, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_dad52e6f7a55d2737cfff64dad5d2027 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0546f867492671d2f774ec6d04e0acaf = $(`<div id="html_0546f867492671d2f774ec6d04e0acaf" style="width: 100.0%; height: 100.0%;">     <b>Ward_19</b><br>     Risk Level: Medium<br>     Shortage: 52.4%<br>     Average Demand: 1950752.2<br>     Average Available: 1914183.91<br>     Coordinates: Simulated     </div>`)[0];
+                popup_dad52e6f7a55d2737cfff64dad5d2027.setContent(html_0546f867492671d2f774ec6d04e0acaf);
+            
+        
+
+        circle_marker_eb458549b2404afc289a4458cd0dea5e.bindPopup(popup_dad52e6f7a55d2737cfff64dad5d2027)
+        ;
+
+        
+    
+    
+            circle_marker_eb458549b2404afc289a4458cd0dea5e.bindTooltip(
+                `<div>
+                     Ward_19 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7b229431a82c4214620fa95f19cccbd4 = L.circleMarker(
+                [20.273827747704495, 85.83135299851678],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.620000000000001, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_5c135059dcba5592eb0332c4044910e8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_099f1fa5f694686486e5e00b532f36e5 = $(`<div id="html_099f1fa5f694686486e5e00b532f36e5" style="width: 100.0%; height: 100.0%;">     <b>Ward_15</b><br>     Risk Level: Medium<br>     Shortage: 52.4%<br>     Average Demand: 1420007.71<br>     Average Available: 1353266.63<br>     Coordinates: Simulated     </div>`)[0];
+                popup_5c135059dcba5592eb0332c4044910e8.setContent(html_099f1fa5f694686486e5e00b532f36e5);
+            
+        
+
+        circle_marker_7b229431a82c4214620fa95f19cccbd4.bindPopup(popup_5c135059dcba5592eb0332c4044910e8)
+        ;
+
+        
+    
+    
+            circle_marker_7b229431a82c4214620fa95f19cccbd4.bindTooltip(
+                `<div>
+                     Ward_15 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0a932ed5a41650ae347f715bc42be1a0 = L.circleMarker(
+                [20.32869424231522, 85.83898001406934],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.49, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_674a882cecbe7d16f0002703de93d012 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5646c2bc45de6c6f8ccab6d1fd831789 = $(`<div id="html_5646c2bc45de6c6f8ccab6d1fd831789" style="width: 100.0%; height: 100.0%;">     <b>Ward_35</b><br>     Risk Level: Low<br>     Shortage: 49.8%<br>     Average Demand: 2237027.74<br>     Average Available: 2171535.28<br>     Coordinates: Simulated     </div>`)[0];
+                popup_674a882cecbe7d16f0002703de93d012.setContent(html_5646c2bc45de6c6f8ccab6d1fd831789);
+            
+        
+
+        circle_marker_0a932ed5a41650ae347f715bc42be1a0.bindPopup(popup_674a882cecbe7d16f0002703de93d012)
+        ;
+
+        
+    
+    
+            circle_marker_0a932ed5a41650ae347f715bc42be1a0.bindTooltip(
+                `<div>
+                     Ward_35 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_87b5c24adcf36ebc71aa52e5b4412563 = L.circleMarker(
+                [20.30899631185585, 85.8145926009981],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.49, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_05e7aeaa6154a2f728255912c7bf487a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_abbe3c28c7f01251b8516c6d6d03ae23 = $(`<div id="html_abbe3c28c7f01251b8516c6d6d03ae23" style="width: 100.0%; height: 100.0%;">     <b>Ward_39</b><br>     Risk Level: Low<br>     Shortage: 49.8%<br>     Average Demand: 3245055.78<br>     Average Available: 3272906.94<br>     Coordinates: Simulated     </div>`)[0];
+                popup_05e7aeaa6154a2f728255912c7bf487a.setContent(html_abbe3c28c7f01251b8516c6d6d03ae23);
+            
+        
+
+        circle_marker_87b5c24adcf36ebc71aa52e5b4412563.bindPopup(popup_05e7aeaa6154a2f728255912c7bf487a)
+        ;
+
+        
+    
+    
+            circle_marker_87b5c24adcf36ebc71aa52e5b4412563.bindTooltip(
+                `<div>
+                     Ward_39 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a7a390878d7789098b4f99e5d7902d40 = L.circleMarker(
+                [20.310665080445723, 85.80243981188679],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.45, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_b187b601e4ba30b588be5a101a7264cf = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_504b0a4804343cf149426219daca2ea4 = $(`<div id="html_504b0a4804343cf149426219daca2ea4" style="width: 100.0%; height: 100.0%;">     <b>Ward_10</b><br>     Risk Level: Low<br>     Shortage: 49.0%<br>     Average Demand: 2626168.7<br>     Average Available: 2479886.52<br>     Coordinates: Simulated     </div>`)[0];
+                popup_b187b601e4ba30b588be5a101a7264cf.setContent(html_504b0a4804343cf149426219daca2ea4);
+            
+        
+
+        circle_marker_a7a390878d7789098b4f99e5d7902d40.bindPopup(popup_b187b601e4ba30b588be5a101a7264cf)
+        ;
+
+        
+    
+    
+            circle_marker_a7a390878d7789098b4f99e5d7902d40.bindTooltip(
+                `<div>
+                     Ward_10 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a27fdb8d273b249ad9110c91873f4863 = L.circleMarker(
+                [20.26565361150897, 85.78988654819865],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.39, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_8b4bb14dedaf29ef798c066577dc1e0a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0c590cd04e41d7686dffa8b743cde749 = $(`<div id="html_0c590cd04e41d7686dffa8b743cde749" style="width: 100.0%; height: 100.0%;">     <b>Ward_33</b><br>     Risk Level: Low<br>     Shortage: 47.8%<br>     Average Demand: 2522954.85<br>     Average Available: 2532295.63<br>     Coordinates: Simulated     </div>`)[0];
+                popup_8b4bb14dedaf29ef798c066577dc1e0a.setContent(html_0c590cd04e41d7686dffa8b743cde749);
+            
+        
+
+        circle_marker_a27fdb8d273b249ad9110c91873f4863.bindPopup(popup_8b4bb14dedaf29ef798c066577dc1e0a)
+        ;
+
+        
+    
+    
+            circle_marker_a27fdb8d273b249ad9110c91873f4863.bindTooltip(
+                `<div>
+                     Ward_33 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5801f9d26406a953bdd03ca9c7f41fd1 = L.circleMarker(
+                [20.265165852851773, 85.81131977532625],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.370000000000001, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_d8ff9af98ed0f70eb1d11e866a33e610 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ea5a25eb7926c18694a7b6e1305143f0 = $(`<div id="html_ea5a25eb7926c18694a7b6e1305143f0" style="width: 100.0%; height: 100.0%;">     <b>Ward_07</b><br>     Risk Level: Low<br>     Shortage: 47.4%<br>     Average Demand: 3374841.67<br>     Average Available: 3253486.32<br>     Coordinates: Simulated     </div>`)[0];
+                popup_d8ff9af98ed0f70eb1d11e866a33e610.setContent(html_ea5a25eb7926c18694a7b6e1305143f0);
+            
+        
+
+        circle_marker_5801f9d26406a953bdd03ca9c7f41fd1.bindPopup(popup_d8ff9af98ed0f70eb1d11e866a33e610)
+        ;
+
+        
+    
+    
+            circle_marker_5801f9d26406a953bdd03ca9c7f41fd1.bindTooltip(
+                `<div>
+                     Ward_07 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e8043920c3ce4337a2a76f5572a1b051 = L.circleMarker(
+                [20.297832950214257, 85.80321880036934],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.34, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_fab016b6d330495dc4f643ec2b045987 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_12af5f8dfcf747f661444a6567fe64b7 = $(`<div id="html_12af5f8dfcf747f661444a6567fe64b7" style="width: 100.0%; height: 100.0%;">     <b>Ward_18</b><br>     Risk Level: Low<br>     Shortage: 46.8%<br>     Average Demand: 1970674.2<br>     Average Available: 1995103.56<br>     Coordinates: Simulated     </div>`)[0];
+                popup_fab016b6d330495dc4f643ec2b045987.setContent(html_12af5f8dfcf747f661444a6567fe64b7);
+            
+        
+
+        circle_marker_e8043920c3ce4337a2a76f5572a1b051.bindPopup(popup_fab016b6d330495dc4f643ec2b045987)
+        ;
+
+        
+    
+    
+            circle_marker_e8043920c3ce4337a2a76f5572a1b051.bindTooltip(
+                `<div>
+                     Ward_18 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a383caf3534e6738f4b6995027b043d3 = L.circleMarker(
+                [20.31937098485603, 85.8552649259095],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.2, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_6ee95a86328dba3598ecbe0946ddfa96 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_214b3810553f27073834e03dbc0c8380 = $(`<div id="html_214b3810553f27073834e03dbc0c8380" style="width: 100.0%; height: 100.0%;">     <b>Ward_13</b><br>     Risk Level: Low<br>     Shortage: 44.0%<br>     Average Demand: 1315623.51<br>     Average Available: 1310229.25<br>     Coordinates: Simulated     </div>`)[0];
+                popup_6ee95a86328dba3598ecbe0946ddfa96.setContent(html_214b3810553f27073834e03dbc0c8380);
+            
+        
+
+        circle_marker_a383caf3534e6738f4b6995027b043d3.bindPopup(popup_6ee95a86328dba3598ecbe0946ddfa96)
+        ;
+
+        
+    
+    
+            circle_marker_a383caf3534e6738f4b6995027b043d3.bindTooltip(
+                `<div>
+                     Ward_13 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7acbf557104635c24068af6ce709aa36 = L.circleMarker(
+                [20.303006093893792, 85.85315242814552],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.18, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_358725987d2120daca40050c71258e9c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6f8dabf80091255f2a50192391f47c98 = $(`<div id="html_6f8dabf80091255f2a50192391f47c98" style="width: 100.0%; height: 100.0%;">     <b>Ward_04</b><br>     Risk Level: Low<br>     Shortage: 43.6%<br>     Average Demand: 2720085.04<br>     Average Available: 2758276.08<br>     Coordinates: Simulated     </div>`)[0];
+                popup_358725987d2120daca40050c71258e9c.setContent(html_6f8dabf80091255f2a50192391f47c98);
+            
+        
+
+        circle_marker_7acbf557104635c24068af6ce709aa36.bindPopup(popup_358725987d2120daca40050c71258e9c)
+        ;
+
+        
+    
+    
+            circle_marker_7acbf557104635c24068af6ce709aa36.bindTooltip(
+                `<div>
+                     Ward_04 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ea46ce05a3dfbd78eb6924f8f5d2c891 = L.circleMarker(
+                [20.282396957007165, 85.79569447514363],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.17, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_2b53fefa91d23527dd9ba98659d8ba63 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9596147c028e398201a2eb486564675b = $(`<div id="html_9596147c028e398201a2eb486564675b" style="width: 100.0%; height: 100.0%;">     <b>Ward_17</b><br>     Risk Level: Low<br>     Shortage: 43.4%<br>     Average Demand: 1785549.1<br>     Average Available: 1846068.29<br>     Coordinates: Simulated     </div>`)[0];
+                popup_2b53fefa91d23527dd9ba98659d8ba63.setContent(html_9596147c028e398201a2eb486564675b);
+            
+        
+
+        circle_marker_ea46ce05a3dfbd78eb6924f8f5d2c891.bindPopup(popup_2b53fefa91d23527dd9ba98659d8ba63)
+        ;
+
+        
+    
+    
+            circle_marker_ea46ce05a3dfbd78eb6924f8f5d2c891.bindTooltip(
+                `<div>
+                     Ward_17 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_25e529c3a00a8e1717f19bca64e47ae7 = L.circleMarker(
+                [20.32752198760773, 85.84658229999184],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.15, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_8543361d3edae7d7dd5716678dc878f7 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_83793970587d4d027b504588948cd72e = $(`<div id="html_83793970587d4d027b504588948cd72e" style="width: 100.0%; height: 100.0%;">     <b>Ward_34</b><br>     Risk Level: Low<br>     Shortage: 43.0%<br>     Average Demand: 2477170.41<br>     Average Available: 2537186.98<br>     Coordinates: Simulated     </div>`)[0];
+                popup_8543361d3edae7d7dd5716678dc878f7.setContent(html_83793970587d4d027b504588948cd72e);
+            
+        
+
+        circle_marker_25e529c3a00a8e1717f19bca64e47ae7.bindPopup(popup_8543361d3edae7d7dd5716678dc878f7)
+        ;
+
+        
+    
+    
+            circle_marker_25e529c3a00a8e1717f19bca64e47ae7.bindTooltip(
+                `<div>
+                     Ward_34 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f021c079c4221edd1342b4b223ea84aa = L.circleMarker(
+                [20.281550125397466, 85.84751162564064],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.14, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_c461775ceb1f0accd2bebf1fa14ec731 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cf796e3bd3d62df4f8c9f6370b64a0df = $(`<div id="html_cf796e3bd3d62df4f8c9f6370b64a0df" style="width: 100.0%; height: 100.0%;">     <b>Ward_23</b><br>     Risk Level: Low<br>     Shortage: 42.8%<br>     Average Demand: 1497526.98<br>     Average Available: 1456623.29<br>     Coordinates: Simulated     </div>`)[0];
+                popup_c461775ceb1f0accd2bebf1fa14ec731.setContent(html_cf796e3bd3d62df4f8c9f6370b64a0df);
+            
+        
+
+        circle_marker_f021c079c4221edd1342b4b223ea84aa.bindPopup(popup_c461775ceb1f0accd2bebf1fa14ec731)
+        ;
+
+        
+    
+    
+            circle_marker_f021c079c4221edd1342b4b223ea84aa.bindTooltip(
+                `<div>
+                     Ward_23 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1469fb857ad22b344b7261d6b838465c = L.circleMarker(
+                [20.303178050822023, 85.82776971955403],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.129999999999999, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_76a10180f3e9219125c2328728771ea5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_348adece30a7c3830e5716ce13020ede = $(`<div id="html_348adece30a7c3830e5716ce13020ede" style="width: 100.0%; height: 100.0%;">     <b>Ward_09</b><br>     Risk Level: Low<br>     Shortage: 42.6%<br>     Average Demand: 3050701.74<br>     Average Available: 3098191.03<br>     Coordinates: Simulated     </div>`)[0];
+                popup_76a10180f3e9219125c2328728771ea5.setContent(html_348adece30a7c3830e5716ce13020ede);
+            
+        
+
+        circle_marker_1469fb857ad22b344b7261d6b838465c.bindPopup(popup_76a10180f3e9219125c2328728771ea5)
+        ;
+
+        
+    
+    
+            circle_marker_1469fb857ad22b344b7261d6b838465c.bindTooltip(
+                `<div>
+                     Ward_09 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8d218ea02e23b0809c7c18692c382f8b = L.circleMarker(
+                [20.317687814368153, 85.84053050176287],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.11, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_bc628c0827509c09a197157e2e3ec6db = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7cfd40737e03c4dc46bd07c1febbb8c0 = $(`<div id="html_7cfd40737e03c4dc46bd07c1febbb8c0" style="width: 100.0%; height: 100.0%;">     <b>Ward_36</b><br>     Risk Level: Low<br>     Shortage: 42.2%<br>     Average Demand: 2483121.97<br>     Average Available: 2558985.77<br>     Coordinates: Simulated     </div>`)[0];
+                popup_bc628c0827509c09a197157e2e3ec6db.setContent(html_7cfd40737e03c4dc46bd07c1febbb8c0);
+            
+        
+
+        circle_marker_8d218ea02e23b0809c7c18692c382f8b.bindPopup(popup_bc628c0827509c09a197157e2e3ec6db)
+        ;
+
+        
+    
+    
+            circle_marker_8d218ea02e23b0809c7c18692c382f8b.bindTooltip(
+                `<div>
+                     Ward_36 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ef4db6194d13fe88c831bd56d0073873 = L.circleMarker(
+                [20.282422963842134, 85.84348892426802],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.05, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_c5de0a4248c7e4caa8632603115bd26e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_83974044e00497d909241e4684cbbefe = $(`<div id="html_83974044e00497d909241e4684cbbefe" style="width: 100.0%; height: 100.0%;">     <b>Ward_37</b><br>     Risk Level: Low<br>     Shortage: 41.0%<br>     Average Demand: 2571341.1<br>     Average Available: 2573852.23<br>     Coordinates: Simulated     </div>`)[0];
+                popup_c5de0a4248c7e4caa8632603115bd26e.setContent(html_83974044e00497d909241e4684cbbefe);
+            
+        
+
+        circle_marker_ef4db6194d13fe88c831bd56d0073873.bindPopup(popup_c5de0a4248c7e4caa8632603115bd26e)
+        ;
+
+        
+    
+    
+            circle_marker_ef4db6194d13fe88c831bd56d0073873.bindTooltip(
+                `<div>
+                     Ward_37 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_89681627444633e2e220e92f39a8740b = L.circleMarker(
+                [20.267937047980446, 85.79468312562139],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.98, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_16c8141225593feccf53b75540fd4ab5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e226452e4a2ba2838eb7f9097d4ecd0e = $(`<div id="html_e226452e4a2ba2838eb7f9097d4ecd0e" style="width: 100.0%; height: 100.0%;">     <b>Ward_38</b><br>     Risk Level: Low<br>     Shortage: 39.6%<br>     Average Demand: 1443640.5<br>     Average Available: 1525288.83<br>     Coordinates: Simulated     </div>`)[0];
+                popup_16c8141225593feccf53b75540fd4ab5.setContent(html_e226452e4a2ba2838eb7f9097d4ecd0e);
+            
+        
+
+        circle_marker_89681627444633e2e220e92f39a8740b.bindPopup(popup_16c8141225593feccf53b75540fd4ab5)
+        ;
+
+        
+    
+    
+            circle_marker_89681627444633e2e220e92f39a8740b.bindTooltip(
+                `<div>
+                     Ward_38 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_23c26adff3c80d86eb1540a0f0b773ce = L.circleMarker(
+                [20.328993689651337, 85.84375929763527],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.88, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_a46b64fd147a07bc9d0fb9e7491d4497 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f1a5d646f4d1cc8e839553844f313e1e = $(`<div id="html_f1a5d646f4d1cc8e839553844f313e1e" style="width: 100.0%; height: 100.0%;">     <b>Ward_12</b><br>     Risk Level: Low<br>     Shortage: 37.6%<br>     Average Demand: 2224656.85<br>     Average Available: 2304815.35<br>     Coordinates: Simulated     </div>`)[0];
+                popup_a46b64fd147a07bc9d0fb9e7491d4497.setContent(html_f1a5d646f4d1cc8e839553844f313e1e);
+            
+        
+
+        circle_marker_23c26adff3c80d86eb1540a0f0b773ce.bindPopup(popup_a46b64fd147a07bc9d0fb9e7491d4497)
+        ;
+
+        
+    
+    
+            circle_marker_23c26adff3c80d86eb1540a0f0b773ce.bindTooltip(
+                `<div>
+                     Ward_12 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6c01381f6b1af934475bd0725c68b01a = L.circleMarker(
+                [20.270864570245642, 85.80849443222418],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.74, "stroke": true, "weight": 3}
+            ).addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+    
+        var popup_334065b962098b162a8d99b530c71c32 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1d187012741bbdc9e650e5c317b495c4 = $(`<div id="html_1d187012741bbdc9e650e5c317b495c4" style="width: 100.0%; height: 100.0%;">     <b>Ward_22</b><br>     Risk Level: Low<br>     Shortage: 34.8%<br>     Average Demand: 1115775.0<br>     Average Available: 1183992.21<br>     Coordinates: Simulated     </div>`)[0];
+                popup_334065b962098b162a8d99b530c71c32.setContent(html_1d187012741bbdc9e650e5c317b495c4);
+            
+        
+
+        circle_marker_6c01381f6b1af934475bd0725c68b01a.bindPopup(popup_334065b962098b162a8d99b530c71c32)
+        ;
+
+        
+    
+    
+            circle_marker_6c01381f6b1af934475bd0725c68b01a.bindTooltip(
+                `<div>
+                     Ward_22 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var heat_map_fff5a01d30b6e44c42b6621acc1bd69b = L.heatLayer(
+                [[20.275077164751085, 85.79936469574824, 89.0], [20.321732330204245, 85.82590476148245, 88.6], [20.3036281396331, 85.84355713385077, 84.4], [20.287317808319315, 85.79804267643914, 78.0], [20.31606231729751, 85.82748872582108, 76.2], [20.312339575926796, 85.79190719647806, 73.2], [20.29302489889519, 85.80916541567812, 73.0], [20.272019616423535, 85.83587655990478, 71.8], [20.27303668865811, 85.8034100977074, 70.6], [20.264351528890398, 85.85858208556203, 68.4], [20.28674532903056, 85.81447273286855, 67.2], [20.275963737747478, 85.85213791452993, 65.8], [20.327650001448692, 85.82416238370779, 62.6], [20.302569019820343, 85.79471854505758, 61.2], [20.29191067456177, 85.79761083416676, 59.8], [20.272021304830968, 85.80761459871201, 58.8], [20.29709641068895, 85.84565378865278, 58.6], [20.27393831568974, 85.85403119645161, 58.0], [20.281486039813863, 85.81227312315343, 55.8], [20.303929702630565, 85.81670741027827, 55.2], [20.262540914600706, 85.85737092394352, 53.4], [20.291336151304947, 85.79266591022373, 52.4], [20.273827747704495, 85.83135299851678, 52.4], [20.32869424231522, 85.83898001406934, 49.8], [20.30899631185585, 85.8145926009981, 49.8], [20.310665080445723, 85.80243981188679, 49.0], [20.26565361150897, 85.78988654819865, 47.8], [20.265165852851773, 85.81131977532625, 47.4], [20.297832950214257, 85.80321880036934, 46.8], [20.31937098485603, 85.8552649259095, 44.0], [20.303006093893792, 85.85315242814552, 43.6], [20.282396957007165, 85.79569447514363, 43.4], [20.32752198760773, 85.84658229999184, 43.0], [20.281550125397466, 85.84751162564064, 42.8], [20.303178050822023, 85.82776971955403, 42.6], [20.317687814368153, 85.84053050176287, 42.2], [20.282422963842134, 85.84348892426802, 41.0], [20.267937047980446, 85.79468312562139, 39.6], [20.328993689651337, 85.84375929763527, 37.6], [20.270864570245642, 85.80849443222418, 34.8]],
+                {
+  "minOpacity": 0.4,
+  "maxZoom": 18,
+  "radius": 25,
+  "blur": 20,
+}
+            );
+        
+    
+            heat_map_fff5a01d30b6e44c42b6621acc1bd69b.addTo(map_4d2112ee4b8e0cb8e55fa8f723d178cf);
+        
+</script>
+</html>

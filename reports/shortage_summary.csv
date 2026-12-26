@@ -1,0 +1,6 @@
+metric,value
+Total Records,20000.0
+Shortage Records,15073.0
+Sufficient Records,4927.0
+Shortage Percentage,75.37
+Sufficient Percentage,24.64

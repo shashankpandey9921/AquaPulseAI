@@ -1,0 +1,8 @@
+column,lower_bound,upper_bound,outlier_count
+population,445.88,34706.88,0
+water_demand_litres,170428.25,4511024.25,0
+daily_supply_hours,-2.5,17.5,0
+rainfall_mm,-12.01,32.71,818
+temperature_c,15.81,42.42,155
+humidity,24.84,105.0,88
+water_available_litres,-906811.5,4312892.5,20

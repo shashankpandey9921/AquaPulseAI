@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_63bde38c60cff9a8ecbe0eef10e08481 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.css"/>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_63bde38c60cff9a8ecbe0eef10e08481" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_63bde38c60cff9a8ecbe0eef10e08481 = L.map(
+                "map_63bde38c60cff9a8ecbe0eef10e08481",
+                {
+                    center: [20.2961, 85.8245],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_f467e878b61d9a05afc031f6c9316bdd = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f467e878b61d9a05afc031f6c9316bdd.addTo(map_63bde38c60cff9a8ecbe0eef10e08481);
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topright",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_63bde38c60cff9a8ecbe0eef10e08481);
+        
+    
+            var measure_control_80a0a0d3c64682d30d4e78839dc77040 = new L.Control.Measure(
+                {
+  "position": "topleft",
+  "primaryLengthUnit": "meters",
+  "secondaryLengthUnit": "miles",
+  "primaryAreaUnit": "sqmeters",
+  "secondaryAreaUnit": "acres",
+});
+            map_63bde38c60cff9a8ecbe0eef10e08481.addControl(measure_control_80a0a0d3c64682d30d4e78839dc77040);
+
+            // Workaround for using this plugin with Leaflet>=1.8.0
+            // https://github.com/ljagis/leaflet-measure/issues/171
+            L.Control.Measure.include({
+                _setCaptureMarkerIcon: function () {
+                    // disable autopan
+                    this._captureMarker.options.autoPanOnFocus = false;
+                    // default function
+                    this._captureMarker.setIcon(
+                        L.divIcon({
+                            iconSize: this._map.getSize().multiplyBy(2)
+                        })
+                    );
+                },
+            });
+
+        
+    
+            var feature_group_e3ab89c6b4b9ba62bc8b37506cfa3780 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_18dfad6c8335188c3ef5a3a7fe9b5dc0 = L.circleMarker(
+                [20.275077164751085, 85.79936469574824],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e3ab89c6b4b9ba62bc8b37506cfa3780);
+        
+    
+        var popup_fc859689c335a9acf5b23ba564150496 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_1c0a51aa9408b19f72bc86c9aaeff9cb = $(`<div id="html_1c0a51aa9408b19f72bc86c9aaeff9cb" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_27</h4>         <b>Risk Level:</b> High<br>         <b>Shortage:</b> 89.00%<br>         <b>Shortage Records:</b> 445<br>         <b>Average Supply Hours:</b> 8.09<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_fc859689c335a9acf5b23ba564150496.setContent(html_1c0a51aa9408b19f72bc86c9aaeff9cb);
+            
+        
+
+        circle_marker_18dfad6c8335188c3ef5a3a7fe9b5dc0.bindPopup(popup_fc859689c335a9acf5b23ba564150496)
+        ;
+
+        
+    
+    
+            circle_marker_18dfad6c8335188c3ef5a3a7fe9b5dc0.bindTooltip(
+                `<div>
+                     Ward_27 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d6b667f39935666787992bf8137b6d9a = L.circleMarker(
+                [20.321732330204245, 85.82590476148245],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e3ab89c6b4b9ba62bc8b37506cfa3780);
+        
+    
+        var popup_d873e132deecede6fc125ac3ebacb7d1 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_7a0be4f0b15ce92cc914d2bbb954315d = $(`<div id="html_7a0be4f0b15ce92cc914d2bbb954315d" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_08</h4>         <b>Risk Level:</b> High<br>         <b>Shortage:</b> 88.60%<br>         <b>Shortage Records:</b> 443<br>         <b>Average Supply Hours:</b> 7.97<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_d873e132deecede6fc125ac3ebacb7d1.setContent(html_7a0be4f0b15ce92cc914d2bbb954315d);
+            
+        
+
+        circle_marker_d6b667f39935666787992bf8137b6d9a.bindPopup(popup_d873e132deecede6fc125ac3ebacb7d1)
+        ;
+
+        
+    
+    
+            circle_marker_d6b667f39935666787992bf8137b6d9a.bindTooltip(
+                `<div>
+                     Ward_08 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8ff53691a19b85de97e3c523542550f5 = L.circleMarker(
+                [20.3036281396331, 85.84355713385077],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e3ab89c6b4b9ba62bc8b37506cfa3780);
+        
+    
+        var popup_8cd80e552b43844f17c2f95302b01dca = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_32fe7648f53d965a7f50f7b92158679c = $(`<div id="html_32fe7648f53d965a7f50f7b92158679c" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_31</h4>         <b>Risk Level:</b> High<br>         <b>Shortage:</b> 84.40%<br>         <b>Shortage Records:</b> 422<br>         <b>Average Supply Hours:</b> 8.23<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_8cd80e552b43844f17c2f95302b01dca.setContent(html_32fe7648f53d965a7f50f7b92158679c);
+            
+        
+
+        circle_marker_8ff53691a19b85de97e3c523542550f5.bindPopup(popup_8cd80e552b43844f17c2f95302b01dca)
+        ;
+
+        
+    
+    
+            circle_marker_8ff53691a19b85de97e3c523542550f5.bindTooltip(
+                `<div>
+                     Ward_31 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9e2a52676e5d2601528e3e082d564534 = L.circleMarker(
+                [20.287317808319315, 85.79804267643914],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e3ab89c6b4b9ba62bc8b37506cfa3780);
+        
+    
+        var popup_378218cfac769b3099636410269cf3a2 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_8f1d8be51216a66159f43468ff479202 = $(`<div id="html_8f1d8be51216a66159f43468ff479202" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_01</h4>         <b>Risk Level:</b> High<br>         <b>Shortage:</b> 78.00%<br>         <b>Shortage Records:</b> 390<br>         <b>Average Supply Hours:</b> 8.50<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_378218cfac769b3099636410269cf3a2.setContent(html_8f1d8be51216a66159f43468ff479202);
+            
+        
+
+        circle_marker_9e2a52676e5d2601528e3e082d564534.bindPopup(popup_378218cfac769b3099636410269cf3a2)
+        ;
+
+        
+    
+    
+            circle_marker_9e2a52676e5d2601528e3e082d564534.bindTooltip(
+                `<div>
+                     Ward_01 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8f153bb82d4931dc18d02398c5f8998c = L.circleMarker(
+                [20.31606231729751, 85.82748872582108],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e3ab89c6b4b9ba62bc8b37506cfa3780);
+        
+    
+        var popup_94653bb43e06f4e524c61abe474cb1d2 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_87d02c03082c2470d98846e0a4fadef2 = $(`<div id="html_87d02c03082c2470d98846e0a4fadef2" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_26</h4>         <b>Risk Level:</b> High<br>         <b>Shortage:</b> 76.20%<br>         <b>Shortage Records:</b> 381<br>         <b>Average Supply Hours:</b> 8.40<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_94653bb43e06f4e524c61abe474cb1d2.setContent(html_87d02c03082c2470d98846e0a4fadef2);
+            
+        
+
+        circle_marker_8f153bb82d4931dc18d02398c5f8998c.bindPopup(popup_94653bb43e06f4e524c61abe474cb1d2)
+        ;
+
+        
+    
+    
+            circle_marker_8f153bb82d4931dc18d02398c5f8998c.bindTooltip(
+                `<div>
+                     Ward_26 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b08e8f78962bc6e0d6bf726bb3261ad8 = L.circleMarker(
+                [20.312339575926796, 85.79190719647806],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e3ab89c6b4b9ba62bc8b37506cfa3780);
+        
+    
+        var popup_210f547056a684e4dd791379d1db02e6 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_ed4519c9b3c708a09db260142451927d = $(`<div id="html_ed4519c9b3c708a09db260142451927d" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_03</h4>         <b>Risk Level:</b> High<br>         <b>Shortage:</b> 73.20%<br>         <b>Shortage Records:</b> 366<br>         <b>Average Supply Hours:</b> 8.77<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_210f547056a684e4dd791379d1db02e6.setContent(html_ed4519c9b3c708a09db260142451927d);
+            
+        
+
+        circle_marker_b08e8f78962bc6e0d6bf726bb3261ad8.bindPopup(popup_210f547056a684e4dd791379d1db02e6)
+        ;
+
+        
+    
+    
+            circle_marker_b08e8f78962bc6e0d6bf726bb3261ad8.bindTooltip(
+                `<div>
+                     Ward_03 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_11398cbaeb3fe9408972c8f7e42e241d = L.circleMarker(
+                [20.29302489889519, 85.80916541567812],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e3ab89c6b4b9ba62bc8b37506cfa3780);
+        
+    
+        var popup_fbcbae9d0d2dab5df3002948dc8ffa8b = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_7afdf687f7eb77dc242b9c15c0c04ab9 = $(`<div id="html_7afdf687f7eb77dc242b9c15c0c04ab9" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_25</h4>         <b>Risk Level:</b> High<br>         <b>Shortage:</b> 73.00%<br>         <b>Shortage Records:</b> 365<br>         <b>Average Supply Hours:</b> 8.57<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_fbcbae9d0d2dab5df3002948dc8ffa8b.setContent(html_7afdf687f7eb77dc242b9c15c0c04ab9);
+            
+        
+
+        circle_marker_11398cbaeb3fe9408972c8f7e42e241d.bindPopup(popup_fbcbae9d0d2dab5df3002948dc8ffa8b)
+        ;
+
+        
+    
+    
+            circle_marker_11398cbaeb3fe9408972c8f7e42e241d.bindTooltip(
+                `<div>
+                     Ward_25 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8fdfb1cc09278ff4c7e97e7f773d3d68 = L.circleMarker(
+                [20.272019616423535, 85.83587655990478],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e3ab89c6b4b9ba62bc8b37506cfa3780);
+        
+    
+        var popup_d49c7616936146602cccf4625044d2b1 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_53b06d75b216e0523184e34b3f912583 = $(`<div id="html_53b06d75b216e0523184e34b3f912583" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_06</h4>         <b>Risk Level:</b> High<br>         <b>Shortage:</b> 71.80%<br>         <b>Shortage Records:</b> 359<br>         <b>Average Supply Hours:</b> 8.81<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_d49c7616936146602cccf4625044d2b1.setContent(html_53b06d75b216e0523184e34b3f912583);
+            
+        
+
+        circle_marker_8fdfb1cc09278ff4c7e97e7f773d3d68.bindPopup(popup_d49c7616936146602cccf4625044d2b1)
+        ;
+
+        
+    
+    
+            circle_marker_8fdfb1cc09278ff4c7e97e7f773d3d68.bindTooltip(
+                `<div>
+                     Ward_06 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_07e998a17ad9130c7b982772acc548f6 = L.circleMarker(
+                [20.27303668865811, 85.8034100977074],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_e3ab89c6b4b9ba62bc8b37506cfa3780);
+        
+    
+        var popup_a9a693ca2e4d00922aa85c910ffb767d = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_b0bddd7074b18e5c59097411b40a2116 = $(`<div id="html_b0bddd7074b18e5c59097411b40a2116" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_32</h4>         <b>Risk Level:</b> High<br>         <b>Shortage:</b> 70.60%<br>         <b>Shortage Records:</b> 353<br>         <b>Average Supply Hours:</b> 8.99<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_a9a693ca2e4d00922aa85c910ffb767d.setContent(html_b0bddd7074b18e5c59097411b40a2116);
+            
+        
+
+        circle_marker_07e998a17ad9130c7b982772acc548f6.bindPopup(popup_a9a693ca2e4d00922aa85c910ffb767d)
+        ;
+
+        
+    
+    
+            circle_marker_07e998a17ad9130c7b982772acc548f6.bindTooltip(
+                `<div>
+                     Ward_32 - High Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_e3ab89c6b4b9ba62bc8b37506cfa3780.addTo(map_63bde38c60cff9a8ecbe0eef10e08481);
+        
+    
+            var feature_group_82f95b773882195c3151e153e93d5d95 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_fb4c3977b8dc15e958915d2dcf7f942a = L.circleMarker(
+                [20.264351528890398, 85.85858208556203],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_82f95b773882195c3151e153e93d5d95);
+        
+    
+        var popup_7289755a1fc75e2015e35a925970e902 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_b493b389ef5190e04df3cb9c49f13fcb = $(`<div id="html_b493b389ef5190e04df3cb9c49f13fcb" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_30</h4>         <b>Risk Level:</b> Medium<br>         <b>Shortage:</b> 68.40%<br>         <b>Shortage Records:</b> 342<br>         <b>Average Supply Hours:</b> 8.90<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_7289755a1fc75e2015e35a925970e902.setContent(html_b493b389ef5190e04df3cb9c49f13fcb);
+            
+        
+
+        circle_marker_fb4c3977b8dc15e958915d2dcf7f942a.bindPopup(popup_7289755a1fc75e2015e35a925970e902)
+        ;
+
+        
+    
+    
+            circle_marker_fb4c3977b8dc15e958915d2dcf7f942a.bindTooltip(
+                `<div>
+                     Ward_30 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1fdf079df128b6385e2ff54745e85068 = L.circleMarker(
+                [20.28674532903056, 85.81447273286855],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_82f95b773882195c3151e153e93d5d95);
+        
+    
+        var popup_c61de6db43c61efb4fbf6e61b4f102b1 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_28b430e8a454b0c00413fcd1b720baed = $(`<div id="html_28b430e8a454b0c00413fcd1b720baed" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_24</h4>         <b>Risk Level:</b> Medium<br>         <b>Shortage:</b> 67.20%<br>         <b>Shortage Records:</b> 336<br>         <b>Average Supply Hours:</b> 8.84<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_c61de6db43c61efb4fbf6e61b4f102b1.setContent(html_28b430e8a454b0c00413fcd1b720baed);
+            
+        
+
+        circle_marker_1fdf079df128b6385e2ff54745e85068.bindPopup(popup_c61de6db43c61efb4fbf6e61b4f102b1)
+        ;
+
+        
+    
+    
+            circle_marker_1fdf079df128b6385e2ff54745e85068.bindTooltip(
+                `<div>
+                     Ward_24 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6492723978d492845670123aa14e0ae1 = L.circleMarker(
+                [20.275963737747478, 85.85213791452993],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_82f95b773882195c3151e153e93d5d95);
+        
+    
+        var popup_bd2457a30fb014aa7fbdb0b2f387b3df = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_97b00b64c62b998529ac56cec4e6fa58 = $(`<div id="html_97b00b64c62b998529ac56cec4e6fa58" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_14</h4>         <b>Risk Level:</b> Medium<br>         <b>Shortage:</b> 65.80%<br>         <b>Shortage Records:</b> 329<br>         <b>Average Supply Hours:</b> 8.88<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_bd2457a30fb014aa7fbdb0b2f387b3df.setContent(html_97b00b64c62b998529ac56cec4e6fa58);
+            
+        
+
+        circle_marker_6492723978d492845670123aa14e0ae1.bindPopup(popup_bd2457a30fb014aa7fbdb0b2f387b3df)
+        ;
+
+        
+    
+    
+            circle_marker_6492723978d492845670123aa14e0ae1.bindTooltip(
+                `<div>
+                     Ward_14 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_39c52ac40a7e5e9f0c3729a1e21077df = L.circleMarker(
+                [20.327650001448692, 85.82416238370779],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_82f95b773882195c3151e153e93d5d95);
+        
+    
+        var popup_37174bb3313ed743b2536b3ae7fa7213 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_c25b79895a1858e5ebfb5e67ab9841e2 = $(`<div id="html_c25b79895a1858e5ebfb5e67ab9841e2" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_02</h4>         <b>Risk Level:</b> Medium<br>         <b>Shortage:</b> 62.60%<br>         <b>Shortage Records:</b> 313<br>         <b>Average Supply Hours:</b> 9.11<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_37174bb3313ed743b2536b3ae7fa7213.setContent(html_c25b79895a1858e5ebfb5e67ab9841e2);
+            
+        
+
+        circle_marker_39c52ac40a7e5e9f0c3729a1e21077df.bindPopup(popup_37174bb3313ed743b2536b3ae7fa7213)
+        ;
+
+        
+    
+    
+            circle_marker_39c52ac40a7e5e9f0c3729a1e21077df.bindTooltip(
+                `<div>
+                     Ward_02 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ade7a230f69690f89d108ba44839e026 = L.circleMarker(
+                [20.302569019820343, 85.79471854505758],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_82f95b773882195c3151e153e93d5d95);
+        
+    
+        var popup_2d2cfdf92b8c0d509e78a72d69e697a4 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_e1caec97aacd5d950160af58ffe7f348 = $(`<div id="html_e1caec97aacd5d950160af58ffe7f348" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_29</h4>         <b>Risk Level:</b> Medium<br>         <b>Shortage:</b> 61.20%<br>         <b>Shortage Records:</b> 306<br>         <b>Average Supply Hours:</b> 9.29<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_2d2cfdf92b8c0d509e78a72d69e697a4.setContent(html_e1caec97aacd5d950160af58ffe7f348);
+            
+        
+
+        circle_marker_ade7a230f69690f89d108ba44839e026.bindPopup(popup_2d2cfdf92b8c0d509e78a72d69e697a4)
+        ;
+
+        
+    
+    
+            circle_marker_ade7a230f69690f89d108ba44839e026.bindTooltip(
+                `<div>
+                     Ward_29 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_41d808c15dbf2881a480e6904d03154d = L.circleMarker(
+                [20.29191067456177, 85.79761083416676],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_82f95b773882195c3151e153e93d5d95);
+        
+    
+        var popup_7a4ad86d0b8afe06bd8524c13aaffbe8 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_28498599590d0321ba09742427158184 = $(`<div id="html_28498599590d0321ba09742427158184" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_40</h4>         <b>Risk Level:</b> Medium<br>         <b>Shortage:</b> 59.80%<br>         <b>Shortage Records:</b> 299<br>         <b>Average Supply Hours:</b> 9.29<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_7a4ad86d0b8afe06bd8524c13aaffbe8.setContent(html_28498599590d0321ba09742427158184);
+            
+        
+
+        circle_marker_41d808c15dbf2881a480e6904d03154d.bindPopup(popup_7a4ad86d0b8afe06bd8524c13aaffbe8)
+        ;
+
+        
+    
+    
+            circle_marker_41d808c15dbf2881a480e6904d03154d.bindTooltip(
+                `<div>
+                     Ward_40 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6a0d0a044c082db56a7914459f47f0b4 = L.circleMarker(
+                [20.272021304830968, 85.80761459871201],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_82f95b773882195c3151e153e93d5d95);
+        
+    
+        var popup_ea3be34c73795962919c2ac1369eedd1 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_10bed6dabcc3de8015e2c863a450ebe2 = $(`<div id="html_10bed6dabcc3de8015e2c863a450ebe2" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_05</h4>         <b>Risk Level:</b> Medium<br>         <b>Shortage:</b> 58.80%<br>         <b>Shortage Records:</b> 294<br>         <b>Average Supply Hours:</b> 9.37<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_ea3be34c73795962919c2ac1369eedd1.setContent(html_10bed6dabcc3de8015e2c863a450ebe2);
+            
+        
+
+        circle_marker_6a0d0a044c082db56a7914459f47f0b4.bindPopup(popup_ea3be34c73795962919c2ac1369eedd1)
+        ;
+
+        
+    
+    
+            circle_marker_6a0d0a044c082db56a7914459f47f0b4.bindTooltip(
+                `<div>
+                     Ward_05 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7715e749e41c3c8bb44fb76c04ddeb81 = L.circleMarker(
+                [20.29709641068895, 85.84565378865278],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_82f95b773882195c3151e153e93d5d95);
+        
+    
+        var popup_024486d0bc2a6534cf6755186f04bea8 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_7e7d443359ba88d7226179e624bf0075 = $(`<div id="html_7e7d443359ba88d7226179e624bf0075" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_28</h4>         <b>Risk Level:</b> Medium<br>         <b>Shortage:</b> 58.60%<br>         <b>Shortage Records:</b> 293<br>         <b>Average Supply Hours:</b> 9.26<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_024486d0bc2a6534cf6755186f04bea8.setContent(html_7e7d443359ba88d7226179e624bf0075);
+            
+        
+
+        circle_marker_7715e749e41c3c8bb44fb76c04ddeb81.bindPopup(popup_024486d0bc2a6534cf6755186f04bea8)
+        ;
+
+        
+    
+    
+            circle_marker_7715e749e41c3c8bb44fb76c04ddeb81.bindTooltip(
+                `<div>
+                     Ward_28 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1bccc8ed98865146adc129fd6feda2a8 = L.circleMarker(
+                [20.27393831568974, 85.85403119645161],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_82f95b773882195c3151e153e93d5d95);
+        
+    
+        var popup_1c88837fe7e8dcb7d7f66f930df1a231 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_beb03938f6f3fa8a3c60201b45ba4db4 = $(`<div id="html_beb03938f6f3fa8a3c60201b45ba4db4" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_16</h4>         <b>Risk Level:</b> Medium<br>         <b>Shortage:</b> 58.00%<br>         <b>Shortage Records:</b> 290<br>         <b>Average Supply Hours:</b> 9.35<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_1c88837fe7e8dcb7d7f66f930df1a231.setContent(html_beb03938f6f3fa8a3c60201b45ba4db4);
+            
+        
+
+        circle_marker_1bccc8ed98865146adc129fd6feda2a8.bindPopup(popup_1c88837fe7e8dcb7d7f66f930df1a231)
+        ;
+
+        
+    
+    
+            circle_marker_1bccc8ed98865146adc129fd6feda2a8.bindTooltip(
+                `<div>
+                     Ward_16 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_12a2176e37b54c23b46c4b68f2f13058 = L.circleMarker(
+                [20.281486039813863, 85.81227312315343],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_82f95b773882195c3151e153e93d5d95);
+        
+    
+        var popup_34fbfc668d590ed04c060c51c3075ce1 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_d77fba3a5586cde941903377d1a52b94 = $(`<div id="html_d77fba3a5586cde941903377d1a52b94" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_20</h4>         <b>Risk Level:</b> Medium<br>         <b>Shortage:</b> 55.80%<br>         <b>Shortage Records:</b> 279<br>         <b>Average Supply Hours:</b> 9.35<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_34fbfc668d590ed04c060c51c3075ce1.setContent(html_d77fba3a5586cde941903377d1a52b94);
+            
+        
+
+        circle_marker_12a2176e37b54c23b46c4b68f2f13058.bindPopup(popup_34fbfc668d590ed04c060c51c3075ce1)
+        ;
+
+        
+    
+    
+            circle_marker_12a2176e37b54c23b46c4b68f2f13058.bindTooltip(
+                `<div>
+                     Ward_20 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4997253195365fb2711bb7d9a4e79947 = L.circleMarker(
+                [20.303929702630565, 85.81670741027827],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_82f95b773882195c3151e153e93d5d95);
+        
+    
+        var popup_0bae02c8a5e02d95ade30cc2b30c07ad = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_675643d66f4404dc52f7d34ce41f72a7 = $(`<div id="html_675643d66f4404dc52f7d34ce41f72a7" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_21</h4>         <b>Risk Level:</b> Medium<br>         <b>Shortage:</b> 55.20%<br>         <b>Shortage Records:</b> 276<br>         <b>Average Supply Hours:</b> 9.52<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_0bae02c8a5e02d95ade30cc2b30c07ad.setContent(html_675643d66f4404dc52f7d34ce41f72a7);
+            
+        
+
+        circle_marker_4997253195365fb2711bb7d9a4e79947.bindPopup(popup_0bae02c8a5e02d95ade30cc2b30c07ad)
+        ;
+
+        
+    
+    
+            circle_marker_4997253195365fb2711bb7d9a4e79947.bindTooltip(
+                `<div>
+                     Ward_21 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_395cc61a880b8761095ac12bb9a7ceae = L.circleMarker(
+                [20.262540914600706, 85.85737092394352],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_82f95b773882195c3151e153e93d5d95);
+        
+    
+        var popup_b89e98bb940f9196aa04e4879cc58ab2 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_d3c6f4f456b881ce6a19bc39dc969568 = $(`<div id="html_d3c6f4f456b881ce6a19bc39dc969568" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_11</h4>         <b>Risk Level:</b> Medium<br>         <b>Shortage:</b> 53.40%<br>         <b>Shortage Records:</b> 267<br>         <b>Average Supply Hours:</b> 9.44<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_b89e98bb940f9196aa04e4879cc58ab2.setContent(html_d3c6f4f456b881ce6a19bc39dc969568);
+            
+        
+
+        circle_marker_395cc61a880b8761095ac12bb9a7ceae.bindPopup(popup_b89e98bb940f9196aa04e4879cc58ab2)
+        ;
+
+        
+    
+    
+            circle_marker_395cc61a880b8761095ac12bb9a7ceae.bindTooltip(
+                `<div>
+                     Ward_11 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7c3e37615a1eb19ece60e1e245b63982 = L.circleMarker(
+                [20.291336151304947, 85.79266591022373],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_82f95b773882195c3151e153e93d5d95);
+        
+    
+        var popup_c39b2c2ce37adea4859936a5587d1071 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_4da50baae9efb275b6e8088a5b0c7dce = $(`<div id="html_4da50baae9efb275b6e8088a5b0c7dce" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_19</h4>         <b>Risk Level:</b> Medium<br>         <b>Shortage:</b> 52.40%<br>         <b>Shortage Records:</b> 262<br>         <b>Average Supply Hours:</b> 9.87<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_c39b2c2ce37adea4859936a5587d1071.setContent(html_4da50baae9efb275b6e8088a5b0c7dce);
+            
+        
+
+        circle_marker_7c3e37615a1eb19ece60e1e245b63982.bindPopup(popup_c39b2c2ce37adea4859936a5587d1071)
+        ;
+
+        
+    
+    
+            circle_marker_7c3e37615a1eb19ece60e1e245b63982.bindTooltip(
+                `<div>
+                     Ward_19 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_259d4147dd14af753a5c637a84a1d0c4 = L.circleMarker(
+                [20.273827747704495, 85.83135299851678],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_82f95b773882195c3151e153e93d5d95);
+        
+    
+        var popup_9d9522ff270c9b24382f8773bcb5cf80 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_214c1e041558040e1efff0c1ebb0d171 = $(`<div id="html_214c1e041558040e1efff0c1ebb0d171" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_15</h4>         <b>Risk Level:</b> Medium<br>         <b>Shortage:</b> 52.40%<br>         <b>Shortage Records:</b> 262<br>         <b>Average Supply Hours:</b> 9.58<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_9d9522ff270c9b24382f8773bcb5cf80.setContent(html_214c1e041558040e1efff0c1ebb0d171);
+            
+        
+
+        circle_marker_259d4147dd14af753a5c637a84a1d0c4.bindPopup(popup_9d9522ff270c9b24382f8773bcb5cf80)
+        ;
+
+        
+    
+    
+            circle_marker_259d4147dd14af753a5c637a84a1d0c4.bindTooltip(
+                `<div>
+                     Ward_15 - Medium Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_82f95b773882195c3151e153e93d5d95.addTo(map_63bde38c60cff9a8ecbe0eef10e08481);
+        
+    
+            var feature_group_71c4896172215b8545a8488183808b63 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_9191c9ac674f9f5c2c59e00e87a1b496 = L.circleMarker(
+                [20.32869424231522, 85.83898001406934],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71c4896172215b8545a8488183808b63);
+        
+    
+        var popup_cf45f0b8c1273492da26aa75446c468a = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_ae1fbf56b625de821e5993e23f0d5c1f = $(`<div id="html_ae1fbf56b625de821e5993e23f0d5c1f" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_35</h4>         <b>Risk Level:</b> Low<br>         <b>Shortage:</b> 49.80%<br>         <b>Shortage Records:</b> 249<br>         <b>Average Supply Hours:</b> 9.79<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_cf45f0b8c1273492da26aa75446c468a.setContent(html_ae1fbf56b625de821e5993e23f0d5c1f);
+            
+        
+
+        circle_marker_9191c9ac674f9f5c2c59e00e87a1b496.bindPopup(popup_cf45f0b8c1273492da26aa75446c468a)
+        ;
+
+        
+    
+    
+            circle_marker_9191c9ac674f9f5c2c59e00e87a1b496.bindTooltip(
+                `<div>
+                     Ward_35 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_62bb027647a86eee6bf42d84e8533e47 = L.circleMarker(
+                [20.30899631185585, 85.8145926009981],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71c4896172215b8545a8488183808b63);
+        
+    
+        var popup_79152767d5f4f21ea142fa384c901263 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_a891d7e5f8dc2f2f1ef618eb345f5d82 = $(`<div id="html_a891d7e5f8dc2f2f1ef618eb345f5d82" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_39</h4>         <b>Risk Level:</b> Low<br>         <b>Shortage:</b> 49.80%<br>         <b>Shortage Records:</b> 249<br>         <b>Average Supply Hours:</b> 10.22<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_79152767d5f4f21ea142fa384c901263.setContent(html_a891d7e5f8dc2f2f1ef618eb345f5d82);
+            
+        
+
+        circle_marker_62bb027647a86eee6bf42d84e8533e47.bindPopup(popup_79152767d5f4f21ea142fa384c901263)
+        ;
+
+        
+    
+    
+            circle_marker_62bb027647a86eee6bf42d84e8533e47.bindTooltip(
+                `<div>
+                     Ward_39 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c6025d12e84bba58344124c584c8b7f7 = L.circleMarker(
+                [20.310665080445723, 85.80243981188679],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71c4896172215b8545a8488183808b63);
+        
+    
+        var popup_ac017377ac226290c69029bd9c669f93 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_edd37b4e77d03b4acc5095afa50a9ead = $(`<div id="html_edd37b4e77d03b4acc5095afa50a9ead" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_10</h4>         <b>Risk Level:</b> Low<br>         <b>Shortage:</b> 49.00%<br>         <b>Shortage Records:</b> 245<br>         <b>Average Supply Hours:</b> 9.47<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_ac017377ac226290c69029bd9c669f93.setContent(html_edd37b4e77d03b4acc5095afa50a9ead);
+            
+        
+
+        circle_marker_c6025d12e84bba58344124c584c8b7f7.bindPopup(popup_ac017377ac226290c69029bd9c669f93)
+        ;
+
+        
+    
+    
+            circle_marker_c6025d12e84bba58344124c584c8b7f7.bindTooltip(
+                `<div>
+                     Ward_10 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c5186de5b2b8196193469e706bb21715 = L.circleMarker(
+                [20.26565361150897, 85.78988654819865],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71c4896172215b8545a8488183808b63);
+        
+    
+        var popup_ca8f9817f5186a8a1ce37fb417a4c883 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_97ea3af3014847e7850d18ac18bdad77 = $(`<div id="html_97ea3af3014847e7850d18ac18bdad77" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_33</h4>         <b>Risk Level:</b> Low<br>         <b>Shortage:</b> 47.80%<br>         <b>Shortage Records:</b> 239<br>         <b>Average Supply Hours:</b> 10.13<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_ca8f9817f5186a8a1ce37fb417a4c883.setContent(html_97ea3af3014847e7850d18ac18bdad77);
+            
+        
+
+        circle_marker_c5186de5b2b8196193469e706bb21715.bindPopup(popup_ca8f9817f5186a8a1ce37fb417a4c883)
+        ;
+
+        
+    
+    
+            circle_marker_c5186de5b2b8196193469e706bb21715.bindTooltip(
+                `<div>
+                     Ward_33 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5c9a9c497a52838010c5d23fb9073243 = L.circleMarker(
+                [20.265165852851773, 85.81131977532625],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71c4896172215b8545a8488183808b63);
+        
+    
+        var popup_dbda465d1dd7c4dfcb6bc53e0af1937a = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_5ec2617492adcaf4944ebc67fe0388d5 = $(`<div id="html_5ec2617492adcaf4944ebc67fe0388d5" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_07</h4>         <b>Risk Level:</b> Low<br>         <b>Shortage:</b> 47.40%<br>         <b>Shortage Records:</b> 237<br>         <b>Average Supply Hours:</b> 9.70<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_dbda465d1dd7c4dfcb6bc53e0af1937a.setContent(html_5ec2617492adcaf4944ebc67fe0388d5);
+            
+        
+
+        circle_marker_5c9a9c497a52838010c5d23fb9073243.bindPopup(popup_dbda465d1dd7c4dfcb6bc53e0af1937a)
+        ;
+
+        
+    
+    
+            circle_marker_5c9a9c497a52838010c5d23fb9073243.bindTooltip(
+                `<div>
+                     Ward_07 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_de1feac9037f145ea3057a97620744e4 = L.circleMarker(
+                [20.297832950214257, 85.80321880036934],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71c4896172215b8545a8488183808b63);
+        
+    
+        var popup_01b9280e5c6624bbc06cd8955b1a368d = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_d2de3146b6ca47fcc1ddab9528840aaa = $(`<div id="html_d2de3146b6ca47fcc1ddab9528840aaa" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_18</h4>         <b>Risk Level:</b> Low<br>         <b>Shortage:</b> 46.80%<br>         <b>Shortage Records:</b> 234<br>         <b>Average Supply Hours:</b> 10.23<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_01b9280e5c6624bbc06cd8955b1a368d.setContent(html_d2de3146b6ca47fcc1ddab9528840aaa);
+            
+        
+
+        circle_marker_de1feac9037f145ea3057a97620744e4.bindPopup(popup_01b9280e5c6624bbc06cd8955b1a368d)
+        ;
+
+        
+    
+    
+            circle_marker_de1feac9037f145ea3057a97620744e4.bindTooltip(
+                `<div>
+                     Ward_18 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_916a5a1378258fee719d13e90df07756 = L.circleMarker(
+                [20.31937098485603, 85.8552649259095],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71c4896172215b8545a8488183808b63);
+        
+    
+        var popup_286dc42157f97b8c6937e0fc96cad38b = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_ee7d386af590aeb99596b7a5dbddd1c1 = $(`<div id="html_ee7d386af590aeb99596b7a5dbddd1c1" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_13</h4>         <b>Risk Level:</b> Low<br>         <b>Shortage:</b> 44.00%<br>         <b>Shortage Records:</b> 220<br>         <b>Average Supply Hours:</b> 10.03<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_286dc42157f97b8c6937e0fc96cad38b.setContent(html_ee7d386af590aeb99596b7a5dbddd1c1);
+            
+        
+
+        circle_marker_916a5a1378258fee719d13e90df07756.bindPopup(popup_286dc42157f97b8c6937e0fc96cad38b)
+        ;
+
+        
+    
+    
+            circle_marker_916a5a1378258fee719d13e90df07756.bindTooltip(
+                `<div>
+                     Ward_13 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_55fa42375aa21a06989b9003ee5c30db = L.circleMarker(
+                [20.303006093893792, 85.85315242814552],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71c4896172215b8545a8488183808b63);
+        
+    
+        var popup_7f6550086b7072f0fbcc9687b6e0cf68 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_81a5523b80bdebcb13fde3fbc72f75d6 = $(`<div id="html_81a5523b80bdebcb13fde3fbc72f75d6" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_04</h4>         <b>Risk Level:</b> Low<br>         <b>Shortage:</b> 43.60%<br>         <b>Shortage Records:</b> 218<br>         <b>Average Supply Hours:</b> 10.23<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_7f6550086b7072f0fbcc9687b6e0cf68.setContent(html_81a5523b80bdebcb13fde3fbc72f75d6);
+            
+        
+
+        circle_marker_55fa42375aa21a06989b9003ee5c30db.bindPopup(popup_7f6550086b7072f0fbcc9687b6e0cf68)
+        ;
+
+        
+    
+    
+            circle_marker_55fa42375aa21a06989b9003ee5c30db.bindTooltip(
+                `<div>
+                     Ward_04 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_48852eb1a54c0c91c19b1a153c884eaa = L.circleMarker(
+                [20.282396957007165, 85.79569447514363],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71c4896172215b8545a8488183808b63);
+        
+    
+        var popup_76be1d60acb5c501781937d89e60a92a = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_99715d3e54dfbb69da87512043d49749 = $(`<div id="html_99715d3e54dfbb69da87512043d49749" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_17</h4>         <b>Risk Level:</b> Low<br>         <b>Shortage:</b> 43.40%<br>         <b>Shortage Records:</b> 217<br>         <b>Average Supply Hours:</b> 10.44<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_76be1d60acb5c501781937d89e60a92a.setContent(html_99715d3e54dfbb69da87512043d49749);
+            
+        
+
+        circle_marker_48852eb1a54c0c91c19b1a153c884eaa.bindPopup(popup_76be1d60acb5c501781937d89e60a92a)
+        ;
+
+        
+    
+    
+            circle_marker_48852eb1a54c0c91c19b1a153c884eaa.bindTooltip(
+                `<div>
+                     Ward_17 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5967d3c64f679b3600df503a6bade583 = L.circleMarker(
+                [20.32752198760773, 85.84658229999184],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71c4896172215b8545a8488183808b63);
+        
+    
+        var popup_1ca13502441818a0ad046c0486f16d93 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_f609420d9d44b04a99ca86aecee3c906 = $(`<div id="html_f609420d9d44b04a99ca86aecee3c906" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_34</h4>         <b>Risk Level:</b> Low<br>         <b>Shortage:</b> 43.00%<br>         <b>Shortage Records:</b> 215<br>         <b>Average Supply Hours:</b> 10.30<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_1ca13502441818a0ad046c0486f16d93.setContent(html_f609420d9d44b04a99ca86aecee3c906);
+            
+        
+
+        circle_marker_5967d3c64f679b3600df503a6bade583.bindPopup(popup_1ca13502441818a0ad046c0486f16d93)
+        ;
+
+        
+    
+    
+            circle_marker_5967d3c64f679b3600df503a6bade583.bindTooltip(
+                `<div>
+                     Ward_34 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fc28aca8f96a6bb95a710254779e5579 = L.circleMarker(
+                [20.281550125397466, 85.84751162564064],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71c4896172215b8545a8488183808b63);
+        
+    
+        var popup_f2a7e57f461128f9144267da13acb5fd = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_8c0e5591a450ccc610c7516e0cdc0ce3 = $(`<div id="html_8c0e5591a450ccc610c7516e0cdc0ce3" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_23</h4>         <b>Risk Level:</b> Low<br>         <b>Shortage:</b> 42.80%<br>         <b>Shortage Records:</b> 214<br>         <b>Average Supply Hours:</b> 9.78<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_f2a7e57f461128f9144267da13acb5fd.setContent(html_8c0e5591a450ccc610c7516e0cdc0ce3);
+            
+        
+
+        circle_marker_fc28aca8f96a6bb95a710254779e5579.bindPopup(popup_f2a7e57f461128f9144267da13acb5fd)
+        ;
+
+        
+    
+    
+            circle_marker_fc28aca8f96a6bb95a710254779e5579.bindTooltip(
+                `<div>
+                     Ward_23 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_24da6e87acb88da823f4eb8181a855f3 = L.circleMarker(
+                [20.303178050822023, 85.82776971955403],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71c4896172215b8545a8488183808b63);
+        
+    
+        var popup_9a8f6ff105d952af7aba9507085e952c = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_5f8fec6a3d9ddb85851715cfa99bcc34 = $(`<div id="html_5f8fec6a3d9ddb85851715cfa99bcc34" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_09</h4>         <b>Risk Level:</b> Low<br>         <b>Shortage:</b> 42.60%<br>         <b>Shortage Records:</b> 213<br>         <b>Average Supply Hours:</b> 10.23<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_9a8f6ff105d952af7aba9507085e952c.setContent(html_5f8fec6a3d9ddb85851715cfa99bcc34);
+            
+        
+
+        circle_marker_24da6e87acb88da823f4eb8181a855f3.bindPopup(popup_9a8f6ff105d952af7aba9507085e952c)
+        ;
+
+        
+    
+    
+            circle_marker_24da6e87acb88da823f4eb8181a855f3.bindTooltip(
+                `<div>
+                     Ward_09 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e89061ff853136cb12e45f0de6061d18 = L.circleMarker(
+                [20.317687814368153, 85.84053050176287],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71c4896172215b8545a8488183808b63);
+        
+    
+        var popup_937ae2ac36d991ae720746704f34ae74 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_24510cca3fb180f084b2dafeb3d4dbb5 = $(`<div id="html_24510cca3fb180f084b2dafeb3d4dbb5" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_36</h4>         <b>Risk Level:</b> Low<br>         <b>Shortage:</b> 42.20%<br>         <b>Shortage Records:</b> 211<br>         <b>Average Supply Hours:</b> 10.39<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_937ae2ac36d991ae720746704f34ae74.setContent(html_24510cca3fb180f084b2dafeb3d4dbb5);
+            
+        
+
+        circle_marker_e89061ff853136cb12e45f0de6061d18.bindPopup(popup_937ae2ac36d991ae720746704f34ae74)
+        ;
+
+        
+    
+    
+            circle_marker_e89061ff853136cb12e45f0de6061d18.bindTooltip(
+                `<div>
+                     Ward_36 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7b2ba71bc24b37406a3c6f283102f028 = L.circleMarker(
+                [20.282422963842134, 85.84348892426802],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71c4896172215b8545a8488183808b63);
+        
+    
+        var popup_a1e11e58ef6cf3a54779adc815741dff = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_79bf998ca55455655551e8bb3097b216 = $(`<div id="html_79bf998ca55455655551e8bb3097b216" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_37</h4>         <b>Risk Level:</b> Low<br>         <b>Shortage:</b> 41.00%<br>         <b>Shortage Records:</b> 205<br>         <b>Average Supply Hours:</b> 10.04<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_a1e11e58ef6cf3a54779adc815741dff.setContent(html_79bf998ca55455655551e8bb3097b216);
+            
+        
+
+        circle_marker_7b2ba71bc24b37406a3c6f283102f028.bindPopup(popup_a1e11e58ef6cf3a54779adc815741dff)
+        ;
+
+        
+    
+    
+            circle_marker_7b2ba71bc24b37406a3c6f283102f028.bindTooltip(
+                `<div>
+                     Ward_37 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_11262d42544b9bb23bb0ae6fe40b1e52 = L.circleMarker(
+                [20.267937047980446, 85.79468312562139],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71c4896172215b8545a8488183808b63);
+        
+    
+        var popup_f3cbad4acbbab9a1991fa55136824ed6 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_93bc4b0b2d5cd52e91717e2cf69ba042 = $(`<div id="html_93bc4b0b2d5cd52e91717e2cf69ba042" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_38</h4>         <b>Risk Level:</b> Low<br>         <b>Shortage:</b> 39.60%<br>         <b>Shortage Records:</b> 198<br>         <b>Average Supply Hours:</b> 10.63<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_f3cbad4acbbab9a1991fa55136824ed6.setContent(html_93bc4b0b2d5cd52e91717e2cf69ba042);
+            
+        
+
+        circle_marker_11262d42544b9bb23bb0ae6fe40b1e52.bindPopup(popup_f3cbad4acbbab9a1991fa55136824ed6)
+        ;
+
+        
+    
+    
+            circle_marker_11262d42544b9bb23bb0ae6fe40b1e52.bindTooltip(
+                `<div>
+                     Ward_38 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0365090019612acb5ce527ec5c3c4d5c = L.circleMarker(
+                [20.328993689651337, 85.84375929763527],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71c4896172215b8545a8488183808b63);
+        
+    
+        var popup_cf2a6fe039b8318c90577c9546a543eb = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_699f226f269056716791ffb199fd00dc = $(`<div id="html_699f226f269056716791ffb199fd00dc" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_12</h4>         <b>Risk Level:</b> Low<br>         <b>Shortage:</b> 37.60%<br>         <b>Shortage Records:</b> 188<br>         <b>Average Supply Hours:</b> 10.45<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_cf2a6fe039b8318c90577c9546a543eb.setContent(html_699f226f269056716791ffb199fd00dc);
+            
+        
+
+        circle_marker_0365090019612acb5ce527ec5c3c4d5c.bindPopup(popup_cf2a6fe039b8318c90577c9546a543eb)
+        ;
+
+        
+    
+    
+            circle_marker_0365090019612acb5ce527ec5c3c4d5c.bindTooltip(
+                `<div>
+                     Ward_12 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b2005bfeac809f0a4480c6ebe6e53af6 = L.circleMarker(
+                [20.270864570245642, 85.80849443222418],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71c4896172215b8545a8488183808b63);
+        
+    
+        var popup_3ada29b4df2cd9598aab176db8dbba5a = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_74648965c11db2ca37723d4a563d7619 = $(`<div id="html_74648965c11db2ca37723d4a563d7619" style="width: 100.0%; height: 100.0%;">     <div style="width:230px">         <h4>Ward_22</h4>         <b>Risk Level:</b> Low<br>         <b>Shortage:</b> 34.80%<br>         <b>Shortage Records:</b> 174<br>         <b>Average Supply Hours:</b> 10.70<br>         <hr>         <b>Coordinate Type:</b> Simulated     </div>     </div>`)[0];
+                popup_3ada29b4df2cd9598aab176db8dbba5a.setContent(html_74648965c11db2ca37723d4a563d7619);
+            
+        
+
+        circle_marker_b2005bfeac809f0a4480c6ebe6e53af6.bindPopup(popup_3ada29b4df2cd9598aab176db8dbba5a)
+        ;
+
+        
+    
+    
+            circle_marker_b2005bfeac809f0a4480c6ebe6e53af6.bindTooltip(
+                `<div>
+                     Ward_22 - Low Risk
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_71c4896172215b8545a8488183808b63.addTo(map_63bde38c60cff9a8ecbe0eef10e08481);
+        
+    
+            var layer_control_74c29eb04ce3484ced095f0968fc3ac2_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_f467e878b61d9a05afc031f6c9316bdd,
+                },
+                overlays :  {
+                    "High Risk Wards" : feature_group_e3ab89c6b4b9ba62bc8b37506cfa3780,
+                    "Medium Risk Wards" : feature_group_82f95b773882195c3151e153e93d5d95,
+                    "Low Risk Wards" : feature_group_71c4896172215b8545a8488183808b63,
+                },
+            };
+            let layer_control_74c29eb04ce3484ced095f0968fc3ac2 = L.control.layers(
+                layer_control_74c29eb04ce3484ced095f0968fc3ac2_layers.base_layers,
+                layer_control_74c29eb04ce3484ced095f0968fc3ac2_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_63bde38c60cff9a8ecbe0eef10e08481);
+
+        
+</script>
+</html>

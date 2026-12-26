@@ -1,0 +1,4 @@
+risk_level,total_records,average_probability,minimum_probability,maximum_probability
+Low,1572,0.1491,0.0143,0.2996
+Medium,868,0.4688,0.3,0.6995
+High,1560,0.8964,0.7004,0.999

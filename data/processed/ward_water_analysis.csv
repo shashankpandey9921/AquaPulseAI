@@ -1,0 +1,6 @@
+ward,daily_supply_hours,water_demand,rainfall_mm,supply_demand_ratio
+Ward 1,5,1200,10,0.004166666666666667
+Ward 2,3,1500,5,0.002
+Ward 3,7,1000,20,0.007
+Ward 4,2,1800,0,0.0011111111111111111
+Ward 5,6,1300,15,0.004615384615384616
